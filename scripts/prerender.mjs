@@ -224,7 +224,16 @@ function makeDocument(shell, path, data, project, content, site) {
     '<link id="site-favicon" rel="icon" href="' + esc(favicon) + '">');
   html = html.replace(/<script\s+type="application\/ld\+json"[\s\S]*?<\/script>/i, "");
   html = html.replace("</head>", '<script type="application/ld+json">' + meta.jsonLd + "</script></head>");
-  html = html.replace('<main id="app"></main>', '<main id="app">' + content + "</main>");
+  const mainPattern =
+    /(<main\b(?=[^>]*\bid=["']app["'])[^>]*>)[\s\S]*?(<\/main>)/i;
+
+  if (!mainPattern.test(html)) {
+    throw new Error('No se encontró <main id="app"> en la plantilla.');
+  }
+
+  html = html.replace(mainPattern, (_, opening, closing) =>
+    opening + content + closing
+  );
   html = html.replace(/\s*<script\s+src="\/js\/main\.js"><\/script>/i, "");
   return html;
 }

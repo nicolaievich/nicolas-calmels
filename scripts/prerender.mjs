@@ -225,7 +225,7 @@ function makeDocument(shell, path, data, project, content, site) {
   html = html.replace(/<script\s+type="application\/ld\+json"[\s\S]*?<\/script>/i, "");
   html = html.replace("</head>", '<script type="application/ld+json">' + meta.jsonLd + "</script></head>");
   const mainPattern =
-    /(<main\\b(?=[^>]*\\bid=["']app["'])[^>]*>)[\\s\\S]*?(<\\/main>)/i;
+    /(<main\b(?=[^>]*\bid=["']app["'])[^>]*>)[\s\S]*?(<\/main>)/i;
 
   if (!mainPattern.test(html)) {
     throw new Error('No se encontró <main id="app"> en la plantilla.');
